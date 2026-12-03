@@ -7,6 +7,8 @@ description: Deploy a Clarity smart contract to the Stacks blockchain through th
 
 Deploy a Clarity smart contract to the Stacks blockchain through the user's wallet. The user will be prompted to approve and sign the deployment transaction.
 
+Omit `clarityVersion`. It is deprecated; Stacks epoch 4.1 contract deploys are unversioned and the node applies the latest Clarity version for the epoch. Do not rely on a wallet or SDK version accepting the field.
+
 ## Usage Example
 
 ```ts
@@ -24,7 +26,6 @@ try {
         )
       )
     `,
-    clarityVersion: "3",
   });
 
   if (response.status === "success") {
